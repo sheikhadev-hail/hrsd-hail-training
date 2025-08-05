@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - الهيئة العامة للتدريب التقني والمهني - فرع حائل</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="theme-color" content="#1e3a8a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="منصة التدريب">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="images/logo.svg">
+    <link rel="apple-touch-icon" href="images/logo.svg">
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    
+    <!-- Manifest -->
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <img src="images/logo.svg" alt="شعار الهيئة العامة للتدريب التقني والمهني">
+                </div>
+                <nav class="nav">
+                    <ul class="nav-list">
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="courses.html">الدورات</a></li>
+                        <li><a href="#" class="active">لوحة التحكم</a></li>
+                    </ul>
+                </nav>
+                <div class="user-menu">
+                    <span id="userName">مرحباً</span>
+                    <button id="logoutBtn" class="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i>
+                        تسجيل الخروج
+                    </button>
+                </div>
+                <div class="mobile-menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Dashboard Content -->
+    <main class="dashboard">
+        <div class="container">
+            <!-- Role-based Access Control -->
+            <div id="accessDenied" class="access-denied" style="display: none;">
+                <div class="access-denied-content">
+                    <i class="fas fa-lock"></i>
+                    <h2>غير مصرح لك بالوصول</h2>
+                    <p>عذراً، لا تملك الصلاحيات الكافية للوصول إلى لوحة التحكم</p>
+                    <a href="index.html" class="btn">العودة للرئيسية</a>
+                </div>
+            </div>
+
+            <!-- Dashboard for Authorized Users -->
+            <div id="dashboardContent" class="dashboard-content">
+                <!-- Dashboard Header -->
+                <div class="dashboard-header">
+                    <h1>لوحة التحكم</h1>
+                    <p>مرحباً بك في نظام إدارة التدريب</p>
+                </div>
+
+                <!-- User Info -->
+                <div class="user-info-card">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="user-details">
+                        <h3 id="userDisplayName">اسم المستخدم</h3>
+                        <p id="userRole">الدور: <span id="roleText">تحميل...</span></p>
+                        <p id="userEmail">البريد الإلكتروني: <span id="emailText">تحميل...</span></p>
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalUsers">0</h3>
+                            <p>إجمالي المستخدمين</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalCourses">0</h3>
+                            <p>إجمالي الدورات</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalCertificates">0</h3>
+                            <p>الشهادات الممنوحة</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3 id="totalAttendance">0</h3>
+                            <p>سجلات الحضور</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin Actions -->
+                <div class="admin-actions">
+                    <h2>الإجراءات الإدارية</h2>
+                    
+                    <!-- Manager Actions -->
+                    <div id="managerActions" class="action-section" style="display: none;">
+                        <h3>إجراءات المدير</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="openCourseModal()">
+                                <i class="fas fa-plus"></i>
+                                إضافة دورة جديدة
+                            </button>
+                            <button class="action-btn" onclick="openUserManagement()">
+                                <i class="fas fa-users-cog"></i>
+                                إدارة المستخدمين
+                            </button>
+                            <button class="action-btn" onclick="openCertificateManagement()">
+                                <i class="fas fa-certificate"></i>
+                                إدارة الشهادات
+                            </button>
+                            <button class="action-btn" onclick="openReports()">
+                                <i class="fas fa-chart-bar"></i>
+                                التقارير والإحصائيات
+                            </button>
+                            <button class="action-btn" onclick="openSettings()">
+                                <i class="fas fa-cog"></i>
+                                الإعدادات العامة
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Volunteer Coordinator Actions -->
+                    <div id="volunteerActions" class="action-section" style="display: none;">
+                        <h3>إجراءات مسؤولة التطوع</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="openVolunteerManagement()">
+                                <i class="fas fa-hands-helping"></i>
+                                إدارة المتطوعين
+                            </button>
+                            <button class="action-btn" onclick="openAttendanceTracking()">
+                                <i class="fas fa-qrcode"></i>
+                                تتبع الحضور
+                            </button>
+                            <button class="action-btn" onclick="openRegistrations()">
+                                <i class="fas fa-clipboard-list"></i>
+                                إدارة التسجيلات
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Developer Actions -->
+                    <div id="developerActions" class="action-section" style="display: none;">
+                        <h3>إجراءات المطورين</h3>
+                        <div class="actions-grid">
+                            <button class="action-btn" onclick="openSystemSettings()">
+                                <i class="fas fa-server"></i>
+                                إعدادات النظام
+                            </button>
+                            <button class="action-btn" onclick="openBackupManagement()">
+                                <i class="fas fa-database"></i>
+                                إدارة النسخ الاحتياطية
+                            </button>
+                            <button class="action-btn" onclick="openLogs()">
+                                <i class="fas fa-file-alt"></i>
+                                سجلات النظام
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h2>النشاطات الأخيرة</h2>
+                    <div class="activity-list" id="activityList">
+                        <div class="loading">جاري تحميل النشاطات...</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Course Modal -->
+    <div id="courseModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>إضافة دورة جديدة</h2>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="courseForm">
+                    <div class="form-group">
+                        <label for="courseTitle">عنوان الدورة</label>
+                        <input type="text" id="courseTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseDescription">وصف الدورة</label>
+                        <textarea id="courseDescription" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseIcon">أيقونة الدورة</label>
+                        <input type="text" id="courseIcon" placeholder="📚" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseCategory">فئة الدورة</label>
+                        <select id="courseCategory" required>
+                            <option value="">اختر الفئة</option>
+                            <option value="مهارات إدارية">مهارات إدارية</option>
+                            <option value="تقنية المعلومات">تقنية المعلومات</option>
+                            <option value="التطوير المهني">التطوير المهني</option>
+                            <option value="القيادة والإدارة">القيادة والإدارة</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseLocation">مكان التدريب</label>
+                        <input type="text" id="courseLocation" value="القاعة التدريبية" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="courseImage">صورة الدورة (اختياري)</label>
+                        <input type="file" id="courseImage" accept="image/*">
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">إضافة الدورة</button>
+                        <button type="button" class="btn btn-secondary" onclick="closeCourseModal()">إلغاء</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <img src="images/logo.svg" alt="شعار الهيئة العامة للتدريب التقني والمهني">
+                    </div>
+                    <p>الهيئة العامة للتدريب التقني والمهني - فرع حائل</p>
+                </div>
+                <div class="footer-section">
+                    <h3>معلومات التواصل</h3>
+                    <p><i class="fas fa-phone"></i> 0534630161</p>
+                    <p><i class="fas fa-envelope"></i> sheikhaalbander@gmail.com</p>
+                </div>
+                <div class="footer-section">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="courses.html">الدورات</a></li>
+                        <li><a href="login.html">تسجيل الدخول</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 الهيئة العامة للتدريب التقني والمهني - فرع حائل. جميع الحقوق محفوظة.</p>
+                <p>تم التطوير بواسطة: شيخة بندر الشمري</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-storage-compat.js"></script>
+
+    <!-- App Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html> 

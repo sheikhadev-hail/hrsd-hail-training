@@ -1,0 +1,52 @@
+{
+  "name": "training-website",
+  "version": "1.0.0",
+  "description": "موقع المؤسسة العامة للتدريب المهني والتقني – فرع حائل",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx live-server --port=3000",
+    "build": "echo 'No build process needed for static site'",
+    "deploy": "firebase deploy",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "training",
+    "education",
+    "saudi-arabia",
+    "firebase",
+    "javascript",
+    "html",
+    "css"
+  ],
+  "author": "شيخة بندر الشمري",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/username/training-website.git"
+  },
+  "bugs": {
+    "url": "https://github.com/username/training-website/issues"
+  },
+  "homepage": "https://training-website.web.app",
+  "devDependencies": {
+    "firebase-tools": "^12.0.0",
+    "live-server": "^1.2.2",
+    "serve": "^14.2.0"
+  },
+  "dependencies": {
+    "firebase": "^9.0.0",
+    "jspdf": "^2.5.1",
+    "qrcode": "^1.5.3"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead",
+    "not ie 11"
+  ]
+} 

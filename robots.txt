@@ -1,0 +1,36 @@
+User-agent: *
+Allow: /
+
+# Allow all search engines to crawl the site
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+# Disallow access to admin areas
+Disallow: /admin/
+Disallow: /supervisor/
+Disallow: /volunteer/
+Disallow: /developer/
+
+# Disallow access to private files
+Disallow: /js/config.js
+Disallow: /firebase.json
+Disallow: /firestore.rules
+Disallow: /storage.rules
+Disallow: /firestore.indexes.json
+
+# Allow access to public assets
+Allow: /css/
+Allow: /js/
+Allow: /images/
+
+# Sitemap location
+Sitemap: https://training-website.web.app/sitemap.xml
+
+# Crawl delay (optional)
+Crawl-delay: 1 

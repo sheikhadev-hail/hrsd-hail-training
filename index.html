@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>المؤسسة العامة للتدريب المهني والتقني – فرع حائل</title>
+    
+    <!-- PWA Meta Tags -->
+    <meta name="description" content="منصة إلكترونية احترافية لإدارة الدورات التدريبية والمتدربين - المؤسسة العامة للتدريب المهني والتقني فرع حائل">
+    <meta name="keywords" content="تدريب, دورات, تعليم, حائل, المؤسسة العامة للتدريب المهني والتقني">
+    <meta name="author" content="شيخة بندر الشمري">
+    <meta name="robots" content="index, follow">
+    
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="المؤسسة العامة للتدريب المهني والتقني – فرع حائل">
+    <meta property="og:description" content="منصة إلكترونية احترافية لإدارة الدورات التدريبية والمتدربين">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://training-website.web.app">
+    <meta property="og:image" content="https://training-website.web.app/images/logo.svg">
+    <meta property="og:locale" content="ar_SA">
+    
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="المؤسسة العامة للتدريب المهني والتقني – فرع حائل">
+    <meta name="twitter:description" content="منصة إلكترونية احترافية لإدارة الدورات التدريبية والمتدربين">
+    <meta name="twitter:image" content="https://training-website.web.app/images/logo.svg">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#3498db">
+    <meta name="msapplication-TileColor" content="#3498db">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="منصة التدريب">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/images/logo.svg">
+    <link rel="apple-touch-icon" href="/images/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="images/logo.svg" alt="شعار المؤسسة" class="logo-img">
+                <div class="logo-text">
+                    <h1>المؤسسة العامة للتدريب المهني والتقني</h1>
+                    <p>فرع حائل</p>
+                </div>
+            </div>
+            <nav class="nav">
+                <ul class="nav-list">
+                    <li><a href="#home" class="nav-link">الرئيسية</a></li>
+                    <li><a href="#courses" class="nav-link">الدورات</a></li>
+                    <li><a href="#about" class="nav-link">عن المؤسسة</a></li>
+                    <li><a href="#contact" class="nav-link">اتصل بنا</a></li>
+                    <li><a href="login.html" class="nav-link">تسجيل الدخول</a></li>
+                    <li><a href="admin-login.html" class="nav-link admin-btn">لوحة التحكم</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title">مرحباً بك في منصة التدريب الإلكترونية</h2>
+                <p class="hero-description">اكتشف مجموعة متنوعة من الدورات التدريبية المميزة وطور مهاراتك المهنية</p>
+                <div class="hero-buttons">
+                    <a href="#courses" class="btn btn-primary">استعرض الدورات</a>
+                    <a href="register.html" class="btn btn-secondary">سجل الآن</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Preview Section -->
+    <section class="courses" id="courses">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">الدورات التدريبية المميزة</h2>
+                <p class="section-description">اكتشف مجموعة متنوعة من الدورات التدريبية المميزة</p>
+            </div>
+            <div class="courses-preview">
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses preview will be loaded dynamically -->
+                </div>
+                <div class="courses-cta">
+                    <a href="courses.html" class="cta-btn">عرض جميع الدورات</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-text">
+                    <h2>عن المؤسسة</h2>
+                    <p>المؤسسة العامة للتدريب المهني والتقني - فرع حائل، مؤسسة تعليمية رائدة تهدف إلى تطوير المهارات المهنية والتقنية للمواطنين السعوديين من خلال برامج تدريبية متخصصة ومتطورة.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h3>دورات متخصصة</h3>
+                            <p>30 دورة تدريبية في مختلف المجالات</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-certificate"></i>
+                            <h3>شهادات معتمدة</h3>
+                            <p>شهادات رسمية معتمدة من المؤسسة</p>
+                        </div>
+                        <div class="feature">
+                            <i class="fas fa-users"></i>
+                            <h3>مدربون خبراء</h3>
+                            <p>فريق من المدربين المؤهلين والخبراء</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="section-title">اتصل بنا</h2>
+                <p class="section-description">نحن هنا لمساعدتك في أي استفسار</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>العنوان</h3>
+                            <p>حائل، المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>الهاتف</h3>
+                            <p>+966 53 463 0161</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>البريد الإلكتروني</h3>
+                            <p>sheikhaalbander@gmail.com</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <img src="images/logo.svg" alt="شعار المؤسسة">
+                    <p>المؤسسة العامة للتدريب المهني والتقني – فرع حائل</p>
+                </div>
+                <div class="footer-links">
+                    <h3>روابط سريعة</h3>
+                    <ul>
+                        <li><a href="#home">الرئيسية</a></li>
+                        <li><a href="courses.html">الدورات</a></li>
+                        <li><a href="#about">عن المؤسسة</a></li>
+                        <li><a href="#contact">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-social">
+                    <h3>تابعنا</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 تم تصميم وبرمجة الموقع بواسطة شيخة بندر الشمري – جميع الحقوق محفوظة.</p>
+                <p>موقع تابع لـ المؤسسة العامة للتدريب المهني والتقني – فرع حائل.</p>
+                <p>لا يُسمح باستخدام أو نسخ هذا الموقع دون إذن رسمي من مالك المشروع.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.0.0/firebase-auth-compat.js"></script>
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html> 

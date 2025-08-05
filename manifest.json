@@ -1,0 +1,107 @@
+{
+  "name": "المؤسسة العامة للتدريب المهني والتقني – فرع حائل",
+  "short_name": "منصة التدريب",
+  "description": "منصة إلكترونية احترافية لإدارة الدورات التدريبية والمتدربين",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3498db",
+  "orientation": "portrait-primary",
+  "scope": "/",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "images/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": [
+    "education",
+    "productivity",
+    "business"
+  ],
+  "screenshots": [
+    {
+      "src": "images/screenshot-desktop.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "الصفحة الرئيسية - الكمبيوتر"
+    },
+    {
+      "src": "images/screenshot-mobile.png",
+      "sizes": "375x667",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "الصفحة الرئيسية - الجوال"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "الدورات التدريبية",
+      "short_name": "الدورات",
+      "description": "استعرض جميع الدورات التدريبية المتاحة",
+      "url": "/#courses",
+      "icons": [
+        {
+          "src": "images/icon-courses.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "تسجيل الدخول",
+      "short_name": "دخول",
+      "description": "تسجيل الدخول إلى حسابك",
+      "url": "/login.html",
+      "icons": [
+        {
+          "src": "images/icon-login.png",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "التسجيل الجديد",
+      "short_name": "تسجيل",
+      "description": "إنشاء حساب جديد",
+      "url": "/register.html",
+      "icons": [
+        {
+          "src": "images/icon-register.png",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false,
+  "edge_side_panel": {
+    "preferred_width": 400
+  },
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "handle_links": "preferred",
+  "protocol_handlers": [
+    {
+      "protocol": "web+training",
+      "url": "/course-registration.html?id=%s"
+    }
+  ]
+} 

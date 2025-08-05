@@ -1,0 +1,40 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Certificates folder - only authenticated users can access their own certificates
+    match /certificates/{userId}/{certificateId} {
+      allow read: if request.auth != null && request.auth.uid == userId;
+      allow write: if request.auth != null && 
+                     request.auth.token.role in ['admin', 'supervisor'];
+    }
+    
+    // Profile pictures - users can upload their own profile pictures
+    match /profiles/{userId} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Course materials - only admins and supervisors can upload
+    match /courses/{courseId}/{fileName} {
+      allow read: if true; // Anyone can read course materials
+      allow write: if request.auth != null && 
+                     request.auth.token.role in ['admin', 'supervisor'];
+    }
+    
+    // System files - admin only
+    match /system/{fileName} {
+      allow read, write: if request.auth != null && 
+                          request.auth.token.role == 'admin';
+    }
+    
+    // Temporary uploads - users can upload temporarily
+    match /temp/{userId}/{fileName} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+    
+    // Default rule - deny all other access
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+} 
